@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Job Portal UI</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; }
+    .job-container { display: flex; flex-wrap: wrap; gap: 20px; }
+    .job-card {
+      flex: 1 1 250px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      padding: 15px;
+      box-shadow: 2px 2px 6px rgba(0,0,0,0.1);
+    }
+    .job-card h3 { margin: 0 0 10px; }
+    .apply-btn {
+      background: #007bff; color: white; border: none;
+      padding: 8px 12px; border-radius: 5px; cursor: pointer;
+    }
+    .apply-btn:hover { background: #0056b3; }
+    #applyForm {
+      display: none; position: fixed; top: 20%; left: 50%;
+      transform: translateX(-50%);
+      background: white; padding: 20px; border: 1px solid #ccc;
+      box-shadow: 0 0 10px rgba(0,0,0,0.3);
+    }
+    #appliedJobs { margin-top: 30px; }
+  </style>
+</head>
+<body>
+
+  <h1>Job Listings</h1>
+  <div class="job-container">
+    <div class="job-card">
+      <h3>Frontend Developer</h3>
+      <p>Location: Remote</p>
+      <button class="apply-btn" onclick="openForm('Frontend Developer')">Apply</button>
+    </div>
+    <div class="job-card">
+      <h3>Backend Engineer</h3>
+      <p>Location: Bangalore</p>
+      <button class="apply-btn" onclick="openForm('Backend Engineer')">Apply</button>
+    </div>
+  </div>
+
+  <!-- Apply Form -->
+  <div id="applyForm">
+    <h2>Apply for <span id="jobTitle"></span></h2>
+    <form onsubmit="submitApplication(event)">
+      <input type="text" id="name" placeholder="Your Name" required><br><br>
+      <input type="email" id="email" placeholder="Your Email" required><br><br>
+      <button type="submit">Submit</button>
+      <button type="button" onclick="closeForm()">Cancel</button>
+    </form>
+  </div>
+
+  <!-- Applied Jobs -->
+  <div id="appliedJobs">
+    <h2>Applied Jobs</h2>
+    <ul id="appliedList"></ul>
+  </div>
+
+  <script>
+    let currentJob = "";
+
+    function openForm(job) {
+      currentJob = job;
+      document.getElementById("jobTitle").textContent = job;
+      document.getElementById("applyForm").style.display = "block";
+    }
+
+    function closeForm() {
+      document.getElementById("applyForm").style.display = "none";
+    }
+
+    function submitApplication(event) {
+      event.preventDefault();
+      const name = document.getElementById("name").value;
+      const email = document.getElementById("email").value;
+
+      // DOM Update: Add to applied jobs list
+      const li = document.createElement("li");
+      li.textContent = `${name} applied for ${currentJob} (${email})`;
+      document.getElementById("appliedList").appendChild(li);
+
+      closeForm();
+      event.target.reset();
+    }
+  </script>
+
+</body>
+</html>
